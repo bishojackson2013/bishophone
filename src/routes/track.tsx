@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { OrderStatusView, type TrackedOrder } from "@/components/OrderStatus";
+import { WhatsAppConfirmation } from "@/components/WhatsAppConfirmation";
 export const Route = createFileRoute("/track")({
   head: () => ({ meta: [
     { title: "تتبع طلبك | Bisho Phone" }, { name: "description", content: "تابع حالة طلبك برقم الطلب ورقم الموبايل." },
@@ -27,7 +28,7 @@ function Track() {
         <button disabled={busy} className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground">{busy ? "جاري البحث..." : "تتبع"}</button>
       </form>
       {res === null && <p className="text-center text-destructive">لم نجد طلباً بهذه البيانات.</p>}
-      {res && <OrderStatusView o={res} />}
+      {res && <><OrderStatusView o={res} /><WhatsAppConfirmation order={res} phone={phone.trim()} /></>}
     </div>
   );
 }

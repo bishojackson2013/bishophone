@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { phoneForOrder } from "@/lib/my-orders";
 import { OrderStatusView, type TrackedOrder } from "@/components/OrderStatus";
+import { WhatsAppConfirmation } from "@/components/WhatsAppConfirmation";
 export const Route = createFileRoute("/order/$number")({
   head: () => ({ meta: [
     { title: "تم استلام طلبك | Bisho Phone" }, { name: "description", content: "تفاصيل وحالة طلبك." }, { name: "robots", content: "noindex" },
@@ -27,6 +28,7 @@ function OrderPage() {
       <div className="text-center"><div className="text-5xl">✅</div><h1 className="mt-2 text-2xl font-black">شكراً! تم استلام طلبك</h1>
         <p className="text-sm text-muted-foreground">احتفظ برقم الطلب لتتبعه. سنتواصل معك على رقم الموبايل لتأكيد التوصيل.</p></div>
       <OrderStatusView o={data} />
+      <WhatsAppConfirmation order={data} phone={phone!} />
       <Link to="/products" search={{ category: undefined }} className="block text-center font-bold text-primary">متابعة التسوق</Link>
     </div>
   );
