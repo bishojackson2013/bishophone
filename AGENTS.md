@@ -34,3 +34,5 @@ use the editor.
 - Admin access = `has_role(uid,'admin')` in RLS; first signed-up account becomes admin via trigger. Why: owner-only dashboard without a separate setup step.
 - Product images live in a private storage bucket and are stored as long-lived signed URLs. Why: workspace blocks public buckets.
 - Paymob card payments are marked paid only by the HMAC-verified webhook at /api/public/paymob/webhook. Why: no client-side payment confirmation.
+
+- Product recommendations come from an AI server function that returns only ids of active products, falling back to same-category picks. Why: AI output is never trusted to invent products or prices.

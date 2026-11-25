@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { formatEGP, getCategory, productQuery, productsQuery } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/ProductCard";
+import { getRecommendations } from "@/lib/recommendations.functions";
 export const Route = createFileRoute("/product/$id")({
   head: () => ({ meta: [
     { title: "تفاصيل المنتج | Bisho Phone" },
@@ -18,12 +19,14 @@ function ProductPage() {
   const { id } = Route.useParams();
   const { data: p, isLoading } = useQuery(productQuery(id));
   const { data: all } = useQuery(productsQuery());
+  const { data: rec, isLoading: recLoading } = useQuery({ queryKey: ["recs", p?.id], enabled: !!p?.id, staleTime: 10 * 60_000, queryFn: () => getRecommendations({ data: { productId: p!.id } }) });
   const [img, setImg] = useState(0);
   const [qty, setQty] = useState(1);
   const { add } = useCart();
   if (isLoading) return <div className="container mx-auto px-4 py-8"><div className="aspect-square animate-pulse rounded-3xl bg-muted md:w-1/2" /></div>;
   if (!p) return <div className="p-16 text-center">المنتج غير متوفر. <Link to="/" className="text-primary">الرئيسية</Link></div>;
-  const related = (all ?? []).filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
+  const byId = new Map((all ?? []).map((x) => [x.id, x]));
+  const related = (rec?.ids ?? []).map((i) => byId.get(i)).filter((x): x is NonNullable<typeof x> => !!x);
   return (
     <div className="container mx-auto px-4 py-6">
       <div className="grid gap-6 md:grid-cols-2 md:gap-10">
@@ -51,8 +54,8 @@ function ProductPage() {
           <ul className="space-y-1 rounded-2xl bg-secondary p-4 text-sm"><li>🚚 توصيل لكل محافظات مصر</li><li>💵 الدفع عند الاستلام أو بالبطاقة</li><li>✅ منتجات أصلية</li></ul>
         </div>
       </div>
-      {related.length > 0 && <section className="mt-12"><h2 className="mb-4 text-xl font-black">منتجات مشابهة</h2>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
+      {(recLoading || related.length > 0) && <section className="mt-12"><h2 className="mb-4 text-xl font-black">قد يعجبك أيضاً</h2>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{recLoading ? [0, 1, 2, 3].map((i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-muted" />) : related.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     </div>
   );
 }
