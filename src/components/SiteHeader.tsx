@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { categories } from "@/lib/products";
+import { getStoreWhatsAppUrl, localDisplayNumber, STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import logo from "@/assets/bisho-phone-logo.png";
 export function SiteHeader() {
   const { count } = useCart();
@@ -35,7 +37,19 @@ export function SiteFooter() {
     <footer className="mt-16 bg-primary py-10 text-primary-foreground">
       <div className="container mx-auto grid gap-6 px-4 md:grid-cols-3">
         <div><div className="text-xl font-black">Bisho <span className="text-accent">Phone</span></div><p className="mt-2 text-sm opacity-80">إكسسوارات موبايل أصلية بأفضل الأسعار في مصر.</p></div>
-        <div className="text-sm opacity-90">💵 الدفع عند الاستلام<br />💳 الدفع بالبطاقة عبر Paymob</div>
+        <div className="text-sm opacity-90">💵 الدفع عند الاستلام<br />💳 الدفع بالبطاقة عبر Paymob
+          <p className="mt-2 font-bold opacity-100">لأي استفسار، يرجى الاتصال بالرقم</p>
+          <a
+            href={getStoreWhatsAppUrl("أهلًا Bisho Phone 👋 عندي استفسار عن الدفع ببطاقة Paymob.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="ltr"
+            className="mt-1 inline-flex min-h-9 items-center gap-2 font-black text-accent underline underline-offset-4"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            {localDisplayNumber(STORE_WHATSAPP_NUMBER)}
+          </a>
+        </div>
         <div className="text-sm opacity-90">🚚 توصيل للقاهرة والإسكندرية وكل المحافظات<br /><Link to="/track" className="underline">تتبع طلبك</Link></div>
       </div>
       <p className="mt-8 text-center text-xs opacity-60">© {new Date().getFullYear()} Bisho Phone</p>

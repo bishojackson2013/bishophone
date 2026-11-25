@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TrackedOrder } from "@/components/OrderStatus";
-import { buildOrderWhatsAppMessage, getOrderWhatsAppUrl, normalizeEgyptianWhatsAppNumber } from "@/lib/whatsapp";
+import { buildOrderWhatsAppMessage, getOrderWhatsAppUrl, getStoreWhatsAppUrl, localDisplayNumber, normalizeEgyptianWhatsAppNumber, STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const order: TrackedOrder = {
   order_number: 1001,
@@ -41,5 +41,17 @@ describe("WhatsApp order confirmation", () => {
 
   it("does not offer confirmation for a cancelled order", () => {
     expect(getOrderWhatsAppUrl({ ...order, status: "cancelled" }, "01012345678", "201098765432")).toBeNull();
+  });
+
+  it("shows the store contact number in Egyptian local format", () => {
+    expect(localDisplayNumber(STORE_WHATSAPP_NUMBER)).toBe("01270051212");
+  });
+
+  it("opens the store WhatsApp chat for a payment question", () => {
+    const parsed = new URL(getStoreWhatsAppUrl("عندي استفسار عن الدفع ببطاقة Paymob."));
+
+    expect(parsed.origin).toBe("https://wa.me");
+    expect(parsed.pathname).toBe("/201270051212");
+    expect(parsed.searchParams.get("text")).toBe("عندي استفسار عن الدفع ببطاقة Paymob.");
   });
 });

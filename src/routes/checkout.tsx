@@ -8,6 +8,8 @@ import { formatEGP, governorates } from "@/lib/products";
 import { useCartLines } from "@/lib/use-cart-lines";
 import { rememberOrder } from "@/lib/my-orders";
 import { startPaymobPayment } from "@/lib/paymob.functions";
+import { getStoreWhatsAppUrl, localDisplayNumber, STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [
@@ -101,6 +103,19 @@ function Checkout() {
             <span><span className="block font-bold">{t}</span><span className="text-xs text-muted-foreground">{d}</span></span>
           </label>
         ))}
+        <div className="rounded-xl border border-dashed border-primary/50 bg-secondary/70 p-4">
+          <p className="text-sm font-bold">لأي استفسار، يرجى الاتصال بالرقم</p>
+          <a
+            href={getStoreWhatsAppUrl("أهلًا Bisho Phone 👋 عندي استفسار عن الدفع ببطاقة Paymob.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-lg font-black text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            <span dir="ltr">{localDisplayNumber(STORE_WHATSAPP_NUMBER)}</span>
+          </a>
+          <p className="mt-2 text-xs text-muted-foreground">الرقم متاح على واتساب أيضًا.</p>
+        </div>
       </div>
       <aside className="h-fit space-y-3 rounded-2xl border bg-card p-5 shadow-card">
         <h2 className="text-lg font-black">طلبك</h2>
