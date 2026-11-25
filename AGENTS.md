@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Orders are created only via the `place_order` SQL function (prices/stock read from DB, stock reserved atomically); never insert orders from the client. Why: clients can't tamper with prices.
+- Admin access = `has_role(uid,'admin')` in RLS; first signed-up account becomes admin via trigger. Why: owner-only dashboard without a separate setup step.
+- Product images live in a private storage bucket and are stored as long-lived signed URLs. Why: workspace blocks public buckets.
+- Paymob card payments are marked paid only by the HMAC-verified webhook at /api/public/paymob/webhook. Why: no client-side payment confirmation.
