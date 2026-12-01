@@ -63,6 +63,7 @@ export type Database = {
           subtotal: number
           total: number
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           address: string
@@ -85,6 +86,7 @@ export type Database = {
           subtotal: number
           total: number
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -107,6 +109,7 @@ export type Database = {
           subtotal?: number
           total?: number
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -158,6 +161,27 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          phone?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -191,6 +215,21 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      my_orders: {
+        Args: never
+        Returns: {
+          city: string
+          created_at: string
+          governorate: string
+          items: Json
+          order_number: number
+          payment_method: string
+          payment_status: string
+          phone: string
+          status: string
+          total: number
+        }[]
       }
       place_order: {
         Args: {

@@ -6,7 +6,7 @@ export function ProductCard({ p }: { p: Product }) {
   const { add } = useCart();
   const off = p.old_price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition hover:-translate-y-1 hover:shadow-elegant">
+    <div className="group flex flex-col overflow-hidden rounded-3xl glass transition hover:-translate-y-1 hover:shadow-elegant">
       <Link to="/product/$id" params={{ id: p.slug }} className="relative block aspect-square overflow-hidden bg-muted">
         {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
         {off > 0 && <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-xs font-black text-accent-foreground">-{off}%</span>}

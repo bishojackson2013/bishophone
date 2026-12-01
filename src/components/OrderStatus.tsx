@@ -5,7 +5,7 @@ export function OrderStatusView({ o }: { o: TrackedOrder }) {
   const idx = steps.indexOf(o.status);
   const items = (o.items as { name: string; qty: number; price: number }[]) ?? [];
   return (
-    <div className="space-y-5 rounded-2xl border bg-card p-5 shadow-card">
+    <div className="space-y-5 rounded-3xl glass p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><div className="text-sm text-muted-foreground">رقم الطلب</div><div className="text-2xl font-black">#{o.order_number}</div></div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${o.payment_status === "paid" ? "bg-success text-primary-foreground" : o.payment_status === "failed" ? "bg-destructive text-destructive-foreground" : "bg-secondary text-secondary-foreground"}`}>{paymentStatuses[o.payment_status]}</span>

@@ -27,14 +27,14 @@ function Index() {
         {hero?.images[0] && <img src={hero.images[0]} alt="" className="absolute -bottom-10 -left-10 hidden h-80 w-80 rounded-full object-cover opacity-90 ring-8 ring-primary-foreground/10 md:block" />}
       </section>
       <section className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-2xl border-r-4 border-accent bg-secondary p-5"><div className="text-sm font-bold text-primary">كود خصم</div><div className="mt-1 text-lg font-black">استخدم BISHO10 واحصل على خصم 10%</div></div>
-        <div className="rounded-2xl border-r-4 border-accent bg-secondary p-5"><div className="text-sm font-bold text-primary">شحن مجاني</div><div className="mt-1 text-lg font-black">للطلبات فوق {formatEGP(FREE_SHIPPING_FROM)}</div></div>
+        <div className="rounded-3xl border-r-4 border-r-accent glass p-5"><div className="text-sm font-bold text-primary">كود خصم</div><div className="mt-1 text-lg font-black">استخدم BISHO10 واحصل على خصم 10%</div></div>
+        <div className="rounded-3xl border-r-4 border-r-accent glass p-5"><div className="text-sm font-bold text-primary">شحن مجاني</div><div className="mt-1 text-lg font-black">للطلبات فوق {formatEGP(FREE_SHIPPING_FROM)}</div></div>
       </section>
       <section>
         <h2 className="mb-4 text-2xl font-black">تسوق حسب القسم</h2>
         <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
           {categories.map((c) => (
-            <Link key={c.slug} to="/products" search={{ category: c.slug }} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-4 text-center transition hover:border-primary hover:shadow-card">
+            <Link key={c.slug} to="/products" search={{ category: c.slug }} className="flex flex-col items-center gap-2 rounded-3xl glass p-4 text-center transition hover:-translate-y-0.5 hover:text-primary">
               <span className="text-3xl">{c.icon}</span><span className="text-sm font-bold">{c.name}</span>
             </Link>
           ))}

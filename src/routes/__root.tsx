@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
-import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
+import { SiteHeader, SiteFooter, MobileTabBar } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -143,6 +143,7 @@ function RootComponent() {
         <SiteHeader />
         <main className="min-h-[60vh]"><Outlet /></main>
         <SiteFooter />
+        <MobileTabBar />
         <Toaster position="top-center" richColors />
       </CartProvider>
     </QueryClientProvider>

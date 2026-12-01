@@ -36,3 +36,5 @@ use the editor.
 - Paymob card payments are marked paid only by the HMAC-verified webhook at /api/public/paymob/webhook. Why: no client-side payment confirmation.
 
 - Product recommendations come from an AI server function that returns only ids of active products, falling back to same-category picks. Why: AI output is never trusted to invent products or prices.
+- Customer accounts live at /account; orders get `user_id` via column default `auth.uid()` and customers read them only through `my_orders()`. Why: no client-side order writes and no customer access to the orders table.
+- Visual style is iOS-like glass via `glass`/`glass-strong` utilities in styles.css, plus a mobile bottom tab bar. Why: one consistent look.

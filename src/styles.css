@@ -167,3 +167,32 @@
 @utility shadow-card { box-shadow: var(--shadow-card); }
 @utility shadow-elegant { box-shadow: var(--shadow-elegant); }
 @layer base { body { font-family: var(--font-sans); } }
+
+/* iOS-style "liquid glass" look */
+:root {
+  --glass: color-mix(in oklab, var(--card) 62%, transparent);
+  --glass-strong: color-mix(in oklab, var(--card) 78%, transparent);
+  --glass-border: color-mix(in oklab, var(--card) 70%, transparent);
+  --glass-shadow: 0 8px 32px -12px color-mix(in oklab, var(--primary) 28%, transparent), inset 0 1px 0 color-mix(in oklab, var(--card) 90%, transparent);
+}
+@utility glass {
+  background-color: var(--glass);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+@utility glass-strong {
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+@layer base {
+  body {
+    background-image:
+      radial-gradient(40rem 30rem at 100% -5%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 70%),
+      radial-gradient(35rem 28rem at -10% 35%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(40rem 30rem at 110% 80%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+}
