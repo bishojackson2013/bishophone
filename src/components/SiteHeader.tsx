@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, Home, LayoutGrid, Truck, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { categories } from "@/lib/products";
 import { getStoreWhatsAppUrl, localDisplayNumber, STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import logoAsset from "@/assets/bisho-phone-logo.png.asset.json";
 
@@ -29,11 +28,6 @@ export function SiteHeader() {
             {count > 0 && <span className="absolute -top-1 -left-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-black text-accent-foreground">{count}</span>}
           </Link>
         </div>
-      </div>
-      <div className="container mx-auto flex gap-2 overflow-x-auto px-4 pb-2 text-sm">
-        {categories.map((c) => (
-          <Link key={c.slug} to="/products" search={{ category: c.slug }} className="glass whitespace-nowrap rounded-full px-3 py-1 font-semibold transition hover:text-primary">{c.name}</Link>
-        ))}
       </div>
     </header>
   );
