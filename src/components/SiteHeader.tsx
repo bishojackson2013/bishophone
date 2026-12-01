@@ -3,14 +3,14 @@ import { MessageCircle, Home, LayoutGrid, Truck, ShoppingBag, UserRound } from "
 import { useCart } from "@/lib/cart";
 import { categories } from "@/lib/products";
 import { getStoreWhatsAppUrl, localDisplayNumber, STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
-import logo from "@/assets/bisho-phone-logo.png";
+import logoAsset from "@/assets/bisho-phone-logo.png.asset.json";
 export function SiteHeader() {
   const { count } = useCart();
   return (
     <header className="sticky top-0 z-40 glass-strong rounded-b-3xl border-t-0">
       <div className="bg-primary py-1.5 text-center text-xs font-medium text-primary-foreground">🚚 توصيل لكل محافظات مصر • <span className="text-accent">الدفع عند الاستلام</span></div>
       <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2">
-        <Link to="/" aria-label="Bisho Phone"><img src={logo} alt="Bisho Phone" width={1536} height={640} className="h-12 w-auto" /></Link>
+        <Link to="/" aria-label="Bisho Phone"><img src={logoAsset.url} alt="Bisho Phone" width={1253} height={506} className="h-16 w-auto md:h-20" /></Link>
         <nav className="hidden gap-6 text-sm font-semibold md:flex">
           <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>الرئيسية</Link>
           <Link to="/products" search={{ category: undefined }} activeProps={{ className: "text-primary" }}>كل المنتجات</Link>
